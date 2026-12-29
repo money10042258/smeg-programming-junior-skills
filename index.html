@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>信保基金程式開發（無經驗）技能全覽</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f7;--card:#fff;--ink:#14213d;--mut:#5a6a85;--line:#d5deeb;--navy:#0e2a52;--teal:#0e7c86;--amber:#f2a007;--red:#c0392b;--green:#1e7d46;--code:#0d1b2e;--codeink:#d6e6ff;--soft:#e3ecf8}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1420;--card:#142236;--ink:#e8eef7;--mut:#9fb0c7;--line:#2a3d5c;--navy:#081a36;--soft:#1b2f4d}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,summary{min-height:40px;font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 64px}
+.hero{background:linear-gradient(135deg,var(--navy),#14507a 60%,var(--teal));color:#fff;padding:34px 0 26px}
+.hero h1{font-family:"Noto Serif TC",serif;font-size:clamp(26px,5vw,44px);line-height:1.3;margin:6px 0}
+.hero p{opacity:.92;max-width:760px}
+.badge{display:inline-block;background:var(--amber);color:#231600;font-weight:900;padding:3px 12px;border-radius:99px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:18px}
+.stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:12px}
+.stat b{font-size:24px;display:block}.stat span{font-size:13px;opacity:.9}
+nav.toc{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:2px solid var(--amber);display:flex;gap:6px;flex-wrap:wrap;padding:8px 12px}
+nav.toc a{color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap;padding:8px 12px;border-radius:99px;background:var(--soft);min-height:40px;display:flex;align-items:center}
+section{margin-top:34px}
+h2{font-family:"Noto Serif TC",serif;font-size:clamp(22px,4vw,32px);border-bottom:3px solid var(--amber);padding-bottom:6px}
+h3{margin:14px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:var(--soft);margin:2px}
+.tag.hot{background:#fde8c8;color:#7a4d00}.tag.exam{background:#d9f0e3;color:#14532d}
+@media(prefers-color-scheme:dark){.tag.hot{background:#4a3505;color:#ffd98a}.tag.exam{background:#123d26;color:#9fe8bb}}
+.koujue{background:linear-gradient(90deg,#fff3d6,#ffe3a3);color:#4a3200;border-radius:12px;padding:12px 14px;font-weight:900;font-size:17px;margin:10px 0}
+@media(prefers-color-scheme:dark){.koujue{background:#3d2f08;color:#ffe1a0}}
+pre{background:var(--code);color:var(--codeink);padding:14px;border-radius:12px;white-space:pre-wrap;word-break:break-word;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.65}
+code{font-family:"JetBrains Mono",monospace;background:var(--soft);padding:1px 6px;border-radius:6px}
+pre code{background:none;padding:0}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}
+th{background:var(--navy);color:#fff}
+.tblwrap{overflow-x:auto;border-radius:12px}
+.flash{perspective:800px;cursor:pointer}
+.flash .inner{transition:transform .5s;transform-style:preserve-3d;position:relative;min-height:110px}
+.flash.flipped .inner{transform:rotateY(180deg)}
+.flash .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:16px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700}
+.flash .front{background:var(--navy);color:#fff}.flash .back{background:var(--amber);color:#231600;transform:rotateY(180deg)}
+.quiz button{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.quiz button.right{background:#d9f0e3;border-color:var(--green);color:#14532d}
+.quiz button.wrong{background:#fde2e0;border-color:var(--red);color:#7b1d14}
+.btn{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:900;cursor:pointer}
+.btn.amber{background:var(--amber);color:#231600}.btn.ghost{background:var(--soft);color:var(--ink)}
+input[type=text],input[type=number],select,textarea{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.controls{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+@media(max-width:640px){.controls{grid-template-columns:1fr}}
+.bar{height:16px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--amber));width:0;transition:width .4s}
+details{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:10px 0;padding:0 16px}
+summary{cursor:pointer;font-weight:900;padding:14px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mod-head{display:flex;gap:12px;align-items:flex-start}
+.mod-ico{font-size:34px;background:var(--soft);border-radius:14px;width:62px;height:62px;display:flex;align-items:center;justify-content:center;flex:none}
+.done-btn{margin-left:auto;flex:none}
+svg.diagram{width:100%;height:auto;background:var(--soft);border-radius:14px}
+.mind{font-size:14px}
+.mind ul{list-style:none;padding-left:18px;border-left:2px dashed var(--amber);margin:4px 0}
+.mind li{margin:5px 0}
+.mind b{background:var(--navy);color:#fff;padding:2px 10px;border-radius:99px}
+.mind .kj{color:#9a6500;font-weight:900}
+@media(prefers-color-scheme:dark){.mind .kj{color:#ffd98a}}
+.win{border:2px solid var(--navy);border-radius:12px;overflow:hidden}
+.win-bar{background:var(--navy);color:#fff;padding:8px 12px;font-weight:700;display:flex;justify-content:space-between}
+.win-body{padding:16px;background:var(--card)}
+.note{border-left:5px solid var(--amber);background:var(--soft);padding:12px 14px;border-radius:0 12px 12px 0}
+.warn{border-left-color:var(--red)}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.timeline div{background:var(--card);border-top:5px solid var(--teal);border-radius:12px;padding:12px}
+small{color:var(--mut)}
+footer{color:var(--mut);font-size:14px;margin-top:40px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<span class="badge">中小企業信用保證基金 · 116 年資訊人員招募</span>
+<h1>程式開發（無經驗）<br>技能全覽 × 考試必過教學</h1>
+<p>無經驗也能報的一類。九項加分技能逐項作品展示、全部筆試科目從小白教到會：白話比喻、記憶口訣、心智圖、逐行註解、速記卡、小測驗、可操作實作，一站全包。</p>
+<div class="stats">
+<div class="stat"><b>5 名</b><span>錄取名額</span></div>
+<div class="stat"><b>48,900</b><span>起薪（元／月）</span></div>
+<div class="stat"><b>無經驗可</b><span>不需工作年資證明</span></div>
+<div class="stat"><b>台北</b><span>工作地點</span></div>
+<div class="stat"><b>免報名費</b><span>報名費用</span></div>
+<div class="stat"><b>是非＋選擇</b><span>筆試題型</span></div>
+</div>
+</div></header>
+<nav class="toc">
+<a href="#gate">資格門檻</a><a href="#job">工作內容</a><a href="#mindmap">總心智圖</a><a href="#modules">技能×考科教學</a><a href="#demo">可操作作品</a><a href="#compare">四類比較</a><a href="#plan">衝刺計畫</a>
+</nav>
+<main class="wrap">
+
+<section id="gate"><h2>一、資格門檻：先確認你報得了</h2>
+<div class="grid2">
+<div class="card"><h3>🎓 學歷門檻（二選一）</h3>
+<p><b>路線 A：</b>資訊相關科系畢業（資工、資管、資訊工程、資訊管理等）。</p>
+<p><b>路線 B：</b>非資訊科系 ＋ 勞動部 <b>450 小時以上</b>資訊職訓結訓證書。</p>
+<div class="koujue">口訣：「本科直接進，非本科四五零」——資訊本科免證書；非本科補滿 450 小時職訓。</div>
+<p>比喻：這像駕照——本科是駕訓班畢業直接考；非本科要先補上訓練時數證明你真的學過。</p></div>
+<div class="card"><h3>✅ 無經驗類的關鍵差別</h3>
+<ul>
+<li>不要求 C#/.NET 開發年資、不用附年資證明（這是有經驗類才要的）。</li>
+<li>用<b>作品集／專題</b>證明能力，取代年資。</li>
+<li>筆試科目與有經驗類<b>完全相同</b>——考的東西一樣，差在經歷與起薪。</li>
+<li>年齡、性別、兵役不限。</li>
+</ul>
+<div class="koujue">口訣：「無經驗看作品，有經驗看年資；考卷同一張，薪水差一截。」</div></div>
+</div>
+<div class="timeline">
+<div><b>1 月 6 日 17:00</b><br>報名截止</div>
+<div><b>1 月 9 日</b><br>筆試</div>
+<div><b>1 月 16 日</b><br>口試</div>
+<div><b>1 月 20 日</b><br>放榜</div>
+</div>
+<p><small>時程依招募簡章整理，報名前請再對照官方簡章原文確認。</small></p>
+</section>
+
+<section id="job"><h2>二、工作內容：進去到底做什麼</h2>
+<div class="grid">
+<div class="card"><h3>🗣️ 系統分析訪談</h3><p>跟業務單位開會，把「我們想要一個查詢功能」這種模糊需求，拆成程式寫得出來的規格。比喻：醫生問診——先問清楚哪裡痛，才開藥。</p></div>
+<div class="card"><h3>🔧 系統維護與調校</h3><p>既有系統修 bug、改功能、效能變慢時找原因。比喻：保養機台——不是天天造新機，多數時間在維持運轉。</p></div>
+<div class="card"><h3>⬆️ .NET Framework 升 .NET Core</h3><p>把舊系統從老框架搬到新框架。比喻：老屋翻新——結構保留，水電管線全換新，住戶還不能搬出去太久。</p></div>
+<div class="card"><h3>🌙 配合加班</h3><p>系統上線、月底結算等尖峰期需配合加班。面試時誠實表達可配合程度即可。</p></div>
+<div class="card"><h3>📍 台北工作</h3><p>工作地點在台北，需能通勤或遷居。</p></div>
+<div class="card"><h3>🏦 金融業務系統</h3><p>信保基金做中小企業信用保證，系統圍繞徵授信、保證案件、銀行往來資料——正確性比炫技重要。</p></div>
+</div>
+<div class="koujue">口訣：「訪談問需求、維護保運轉、升級換管線」——三件工作，一句記完。</div>
+</section>
+
+<section id="mindmap"><h2>三、總心智圖：一張圖看懂全部</h2>
+<p>中心是目標，四個分支是你要準備的四件事。每個節點旁邊都有記憶口訣，看圖唸口訣，整張圖就背下來了。</p>
+<svg class="diagram" viewBox="0 0 1000 560" role="img" aria-label="程式開發無經驗類總心智圖">
+<rect x="400" y="240" width="200" height="80" rx="40" fill="#0e2a52"/>
+<text x="500" y="275" text-anchor="middle" fill="#fff" font-size="21" font-weight="bold">程式開發</text>
+<text x="500" y="302" text-anchor="middle" fill="#f2a007" font-size="17" font-weight="bold">（無經驗）5名</text>
+<g stroke="#0e7c86" stroke-width="3" fill="none">
+<path d="M400 260 C 280 200, 220 150, 180 110"/><path d="M400 300 C 280 360, 220 420, 180 460"/>
+<path d="M600 260 C 720 200, 780 150, 820 110"/><path d="M600 300 C 720 360, 780 420, 820 460"/>
+</g>
+<g font-size="17" font-weight="bold">
+<rect x="60" y="70" width="240" height="70" rx="16" fill="#0e7c86"/><text x="180" y="100" text-anchor="middle" fill="#fff">① 資格門檻</text><text x="180" y="126" text-anchor="middle" fill="#fff" font-size="14">本科直接進・非本科四五零</text>
+<rect x="60" y="425" width="240" height="70" rx="16" fill="#14507a"/><text x="180" y="455" text-anchor="middle" fill="#fff">② 筆試科目</text><text x="180" y="481" text-anchor="middle" fill="#fff" font-size="14">程式・結構・資料庫・分析</text>
+<rect x="700" y="70" width="240" height="70" rx="16" fill="#b97a00"/><text x="820" y="100" text-anchor="middle" fill="#fff">③ 九項加分技能</text><text x="820" y="126" text-anchor="middle" fill="#fff" font-size="14">作品打頭陣・前後端全包</text>
+<rect x="700" y="425" width="240" height="70" rx="16" fill="#1e7d46"/><text x="820" y="455" text-anchor="middle" fill="#fff">④ 工作內容</text><text x="820" y="481" text-anchor="middle" fill="#fff" font-size="14">訪談・維護・升級換管線</text>
+</g>
+<g font-size="14.5" fill="currentColor">
+<text x="70" y="170">資訊科系畢業</text><text x="70" y="196">或 450 小時職訓證書</text><text x="70" y="222">無經驗可報・免年資證明</text>
+<text x="70" y="340">.NET / SQL 程式設計</text><text x="70" y="366">資料結構・物件導向</text><text x="70" y="392">系統分析・MS SQL Server</text>
+<text x="710" y="170">WinForms / ASP.NET / Blazor</text><text x="710" y="196">HTML・CSS・JavaScript</text><text x="710" y="222">Git・MSSQL・AI 工具・認證</text>
+<text x="710" y="340">系統分析訪談</text><text x="710" y="366">維護調校・配合加班</text><text x="710" y="392">Framework 升 .NET Core</text>
+</g>
+</svg>
+<div class="card mind"><h3>文字版心智圖（唸口訣版）</h3>
+<b>程式開發（無經驗）</b>
+<ul>
+<li><b>資格</b> <span class="kj">「本科直接進，非本科四五零」</span>
+<ul><li>資訊相關科系</li><li>非本科＋450 小時職訓證書</li><li>無經驗可、免年資證明</li></ul></li>
+<li><b>筆試</b> <span class="kj">「程結資分，四科打天下」</span>
+<ul><li>程式設計（.NET、SQL）</li><li>資料結構＋物件導向</li><li>資料庫應用＋MS SQL Server</li><li>系統分析＋Visual Studio for C#</li></ul></li>
+<li><b>加分技能 ×9</b> <span class="kj">「作窗網焰，前三認證 AI 控庫」</span>
+<ul><li>作品集、Windows Forms、ASP.NET、Blazor</li><li>HTML/CSS/JS、微軟認證、AI 工具</li><li>VS/VS Code、TFS/Git、MSSQL 設計</li></ul></li>
+<li><b>工作</b> <span class="kj">「訪談問需求、維護保運轉、升級換管線」</span></li>
+</ul></div>
+</section>
+
+<section id="modules"><h2>四、技能 × 考科完整教學（15 個模組）</h2>
+<p>搜尋、篩選、逐模組勾選完成度。點模組標題展開：比喻 → 口訣 → 重點 → 逐行註解程式碼 → 易錯點 → 心智圖 → 速記卡 → 小測驗。完成度只算本次瀏覽，重新整理會歸零。</p>
+<div class="controls">
+<input type="text" id="q" placeholder="搜尋：例如 迴圈、JOIN、Git、Blazor…" aria-label="搜尋模組">
+<select id="cat" aria-label="分類篩選"><option value="">全部類別</option><option value="exam">筆試科目</option><option value="bonus">加分技能</option></select>
+</div>
+<div class="card"><b>本次完成度 <span id="pct">0%</span></b>（<span id="doneN">0</span>／15 模組）<div class="bar"><i id="barFill"></i></div></div>
+<div id="modList"></div>
+<p id="noHit" hidden>找不到符合的模組，換個關鍵字試試。</p>
+</section>
+
+<section id="demo"><h2>五、可操作作品展示（面試官看這裡）</h2>
+<p class="note">誠實標示：以下皆為<b>教學示範作品</b>，在本頁即時運作，證明技能概念與實作能力；不是信保基金或任何銀行的真實系統，也不冒充任何證照。</p>
+
+<div class="grid2">
+<div class="card"><h3>🪟 Windows Forms 模擬視窗</h3>
+<div class="win"><div class="win-bar"><span>保證案件查詢（示範）</span><span>－ □ ✕</span></div>
+<div class="win-body">
+<label>企業統編 <input type="text" id="wfId" value="12345678"></label>
+<label>申請金額（萬元）<input type="number" id="wfAmt" value="500"></label>
+<p><button class="btn" id="wfBtn">查詢試算</button></p>
+<p id="wfOut" aria-live="polite">按下查詢，模擬 WinForms 按鈕事件（Click Event）觸發程式。</p>
+</div></div>
+<p><small>對應技能：Windows Forms 事件驅動、控制項（TextBox/Button/Label）。</small></p></div>
+
+<div class="card"><h3>🔥 Blazor 互動元件（模擬）</h3>
+<p>Blazor 用 C# 寫網頁互動，不用 JavaScript。下面計數器模擬 Blazor 元件狀態更新：</p>
+<p style="font-size:34px;font-weight:900" id="bzN">0</p>
+<button class="btn" id="bzUp">＋1（@onclick）</button> <button class="btn ghost" id="bzReset">歸零</button>
+<pre><code>&lt;button @onclick="Add"&gt;＋1&lt;/button&gt;
+@code { int n = 0; void Add() =&gt; n++; }</code></pre>
+<p><small>對應技能：Blazor 元件、事件綁定、狀態管理。</small></p></div>
+
+<div class="card"><h3>🎨 HTML / CSS / JavaScript 遊樂場</h3>
+<label>標題文字 <input type="text" id="pgText" value="信用保證，陪中小企業長大"></label>
+<label>主題色 <select id="pgColor"><option value="#0e7c86">青綠</option><option value="#0e2a52">深藍</option><option value="#b97a00">琥珀</option><option value="#1e7d46">綠</option></select></label>
+<div id="pgOut" style="margin-top:12px;padding:18px;border-radius:12px;color:#fff;font-weight:900;font-size:20px;background:#0e7c86">信用保證，陪中小企業長大</div>
+<p><small>HTML 管結構、CSS 管外觀、JS 管互動——你改的每一下就是三者分工。</small></p></div>
+
+<div class="card"><h3>🗄️ SQL 執行器（示範資料）</h3>
+<p>示範資料表 <code>Cases</code>：5 筆保證案件。選查詢類型執行：</p>
+<select id="sqlSel">
+<option value="all">SELECT * FROM Cases</option>
+<option value="big">SELECT * FROM Cases WHERE Amount &gt;= 500</option>
+<option value="group">SELECT City, COUNT(*) FROM Cases GROUP BY City</option>
+<option value="order">SELECT * FROM Cases ORDER BY Amount DESC</option>
+</select>
+<p><button class="btn" id="sqlBtn">執行 SQL</button></p>
+<div class="tblwrap" id="sqlOut" aria-live="polite"></div>
+<p><small>對應技能：MS SQL Server、SELECT/WHERE/GROUP BY/ORDER BY。</small></p></div>
+
+<div class="card"><h3>🌿 Git 版控模擬器</h3>
+<p>依序按，看版本歷史怎麼長出來：</p>
+<button class="btn" id="gitBtn">下一步 Git 指令</button> <button class="btn ghost" id="gitReset">重來</button>
+<pre id="gitOut">$ （還沒開始）</pre>
+<p><small>對應技能：TFS/Git 版控。口訣：「改、加、存、推」= 修改 → git add → git commit → git push。</small></p></div>
+
+<div class="card"><h3>🤖 AI 工具協作示範（Claude Code 類）</h3>
+<p>好的提示詞 = 角色＋任務＋限制＋輸出格式。選情境產生範例提示詞：</p>
+<select id="aiSel"><option value="bug">幫我找 bug</option><option value="sql">幫我寫 SQL</option><option value="test">幫我寫測試</option></select>
+<p><button class="btn" id="aiBtn">產生提示詞</button></p>
+<pre id="aiOut" aria-live="polite">選一個情境試試。</pre>
+<p><small>對應技能：AI 工具開發經驗。重點不是用 AI 代寫，而是會拆任務、驗證結果。</small></p></div>
+</div>
+</section>
+
+<section id="compare"><h2>六、四類招募比較（別報錯類）</h2>
+<div class="tblwrap"><table>
+<tr><th>類別</th><th>名額</th><th>起薪</th><th>經歷要求</th><th>筆試科目</th></tr>
+<tr><td>程式開發（有經驗）</td><td>5</td><td>60,800</td><td>C#/.NET 開發 2 年以上＋年資證明</td><td>程式設計、系統分析、資料結構、資料庫、物件導向、MS SQL Server</td></tr>
+<tr><td><b>程式開發（無經驗）← 本頁</b></td><td><b>5</b></td><td><b>48,900</b></td><td><b>無經驗可，看作品集</b></td><td><b>與有經驗類完全相同</b></td></tr>
+<tr><td>資料庫管理</td><td>5</td><td>63,400</td><td>MS SQL Server 維運 3 年以上</td><td>SQL Server 管理、T-SQL 效能調校</td></tr>
+<tr><td>網路系統管理</td><td>10</td><td>58,100</td><td>網管或資安防禦 2 年以上（二選一）</td><td>網路概論、作業系統管理、資訊安全</td></tr>
+</table></div>
+<div class="koujue">口訣：「開發兩類同考卷，資料庫管庫、網路管線」——四類共 25 人，學歷門檻四類相同。</div>
+</section>
+
+<section id="plan"><h2>七、衝刺計畫：從小白到上考場</h2>
+<div class="grid">
+<div class="card"><h3>第 1 階段：打地基</h3><p>C# 變數、條件、迴圈先寫熟；SQL 的 SELECT/WHERE/JOIN 天天練。口訣：「先會走路，再學跑步」——基礎題佔多數，先拿穩。</p></div>
+<div class="card"><h3>第 2 階段：補架構</h3><p>物件導向四大特性、資料結構（陣列/堆疊/佇列/樹）、系統分析流程（SDLC）。用本頁心智圖每天唸一遍口訣。</p></div>
+<div class="card"><h3>第 3 階段：作品＋模擬</h3><p>整理作品集（專題截圖、GitHub 連結、技術說明），做是非＋選擇模擬題，錯題回本頁對應模組重看速記卡。</p></div>
+<div class="card"><h3>口試準備</h3><p>準備三句話：為什麼報信保、作品集做了什麼、Framework 升 Core 你會怎麼學。誠實講無經驗但有作品與學習計畫。</p></div>
+</div>
+<p class="note warn"><b>誠實提醒：</b>本頁是教學與作品展示，不能保證錄取。筆試範圍依簡章整理，實際題目以官方為準；報名前請核對官方簡章的資格、時程與繳交文件。</p>
+</section>
+<footer>信保基金 116 年資訊人員「程式開發（無經驗）」技能全覽 · 教學示範作品，資料依招募簡章整理 · 完成度與測驗僅在本次瀏覽計算</footer>
+</main>
+<script>
+var MODULES=[
+{id:"csharp",cat:"exam",icon:"💻",title:"程式設計基礎：C# 變數、條件、迴圈",tags:["筆試必考",".NET"],
+meta:"比喻：程式像食譜——變數是食材盒（貼標籤裝東西），條件是「如果水滾了就下麵」，迴圈是「攪拌到濃稠為止」重複做。",
+kj:"口訣：「盒子裝值、如果分路、迴圈重做」——變數、if、for/while 三件套。",
+points:["變數宣告：型別＋名稱＋值，如 int age = 30; 型別決定盒子能裝什麼（int 整數、string 文字、bool 是非、double 小數）。","if/else 條件：條件成立走一條路，否則走另一條；else if 可多路分流；switch 適合固定選項。","for 迴圈：知道次數時用（起點;條件;步進）；while：不知道次數、條件成立就繼續；do-while：先做一次再判斷。","運算子：== 等於（兩個等號！）、!= 不等於、&& 且、|| 或、! 非、% 取餘數、++ 加一。","陣列 Array：同型別一排盒子，索引從 0 開始；List<T> 是可伸縮的陣列。"],
+code:"int score = 85;              // 宣告整數變數並給值\nif (score >= 60) {           // 條件：分數大於等於 60\n    Console.WriteLine(\"及格\"); // 成立時印出\n} else {\n    Console.WriteLine(\"不及格\"); // 不成立時印出\n}\nfor (int i = 1; i <= 3; i++) { // i 從 1 跑到 3\n    Console.WriteLine(i);      // 依序印 1、2、3\n}",
+traps:["= 是賦值、== 才是比較，考是非題最愛混。","陣列索引從 0 開始，長度 5 的陣列最後索引是 4。","while 條件永遠成立 = 無窮迴圈，程式卡死。"],
+flash:["for 和 while 差在哪？","for 知道次數；while 看條件、不知道次數。口訣：數次數用 for，看臉色用 while。"],
+quiz:{q:"哪一個是「比較是否相等」的運算子？",opts:["=","==","=>","!="],a:1,why:"= 是把值放進盒子；== 才是問「相等嗎？」!= 是不等於。"},
+mind:["變數「盒子裝值」","條件「如果分路」if/switch","迴圈「重做」for/while","陣列「一排盒子、0 起跳」"]},
+{id:"oop",cat:"exam",icon:"🧱",title:"物件導向 OOP：封裝、繼承、多型、抽象",tags:["筆試必考"],
+meta:"比喻：類別（Class）是餅乾模，物件（Object）是壓出來的餅乾；同一個模可以壓很多塊，每塊糖霜（屬性值）不同。",
+kj:"口訣：「封繼多抽」——封裝、繼承、多型、抽象，四大特性照順序唸。",
+points:["封裝 Encapsulation：把資料藏起來（private），只開方法（public）給外面用，像提款機不讓你直接摸錢箱。","繼承 Inheritance：子類別繼承父類別的屬性方法，如「保證案件」繼承「案件」；C# 用冒號 : 表示，單一繼承。","多型 Polymorphism：同一個方法名、不同物件有不同行為，如「計算」對個人與企業算法不同；靠 virtual/override。","抽象 Abstraction：只定義「要做什麼」不寫「怎麼做」，用 abstract 類別或 interface 介面。","建構子 Constructor：物件出生時自動執行的方法，與類別同名、無回傳型別。"],
+code:"class Case {                    // 類別：餅乾模\n    private double amount;      // 封裝：私有欄位，外面摸不到\n    public void SetAmount(double v) { amount = v; } // 唯一入口\n    public virtual string Info() => \"一般案件\";     // 可被覆寫\n}\nclass GuaranteeCase : Case {    // 繼承：冒號後面是父類別\n    public override string Info() => \"保證案件\";    // 多型：同名不同行為\n}",
+traps:["override 是覆寫父類別方法；overload 是同名不同參數，兩者別混。","interface 只宣告不實作（傳統定義），abstract class 可含已實作方法。","private 只有自己能用、protected 自己加子類別、public 全部人。"],
+flash:["封裝、繼承、多型、抽象的口訣？","「封繼多抽」：藏資料、承家業、同名異行、只定規格。"],
+quiz:{q:"子類別改寫父類別同名方法的行為，叫什麼？",opts:["封裝","多型（覆寫 override）","抽象","建構子"],a:1,why:"同名方法、不同行為就是多型，C# 用 virtual＋override 達成。"},
+mind:["封裝「藏錢箱」","繼承「承家業」","多型「同名異行」","抽象「只定規格」"]},
+{id:"ds",cat:"exam",icon:"🌳",title:"資料結構：陣列、堆疊、佇列、鏈結、樹",tags:["筆試必考"],
+meta:"比喻：堆疊像疊盤子（最後放的最先拿），佇列像排隊買票（先到先服務），樹像公司組織圖（一層管一層）。",
+kj:"口訣：「疊盤後進先出、排隊先進先出」——Stack=LIFO、Queue=FIFO。",
+points:["陣列 Array：連續記憶體、索引直達快（O(1)），但插入刪除慢、大小固定。","鏈結串列 Linked List：每個節點指向下一個，插入刪除快，查詢要從頭走（O(n)）。","堆疊 Stack：LIFO 後進先出，push 放、pop 拿；應用：函式呼叫、復原（Undo）。","佇列 Queue：FIFO 先進先出，enqueue 入列、dequeue 出列；應用：列印排程、訊息佇列。","二元樹 Binary Tree：每節點最多兩個子節點；走訪分前序/中序/後序；二元搜尋樹左小右大。","雜湊表 Hash Table / Dictionary：用鍵直接找值，平均 O(1)。"],
+code:"var stack = new Stack<int>(); // 建立堆疊\nstack.Push(1); stack.Push(2); // 依序放 1、2（2 在最上面）\nint top = stack.Pop();        // 拿出 2（後進先出）\nvar queue = new Queue<int>(); // 建立佇列\nqueue.Enqueue(1); queue.Enqueue(2); // 1 先排、2 後排\nint first = queue.Dequeue();  // 取出 1（先進先出）",
+traps:["Stack 是 LIFO、Queue 是 FIFO，選擇題必考別反。","中序走訪二元搜尋樹會得到由小到大排序。","O(1) 是常數時間、O(n) 隨資料量線性成長、O(log n) 二分搜尋。"],
+flash:["堆疊與佇列誰先出？","堆疊後進先出（疊盤子）；佇列先進先出（排隊）。"],
+quiz:{q:"哪種結構是「先進先出 FIFO」？",opts:["堆疊 Stack","佇列 Queue","二元樹","陣列"],a:1,why:"佇列像排隊，先到先服務；堆疊是後進先出。"},
+mind:["陣列「索引直達」","鏈結「手牽手」","堆疊「疊盤子 LIFO」","佇列「排隊 FIFO」","樹「組織圖」"]},
+{id:"sql",cat:"exam",icon:"🗄️",title:"資料庫應用＋MS SQL Server：SQL 全套",tags:["筆試必考","SQL"],
+meta:"比喻：資料表像 Excel 工作表（一列一筆、一欄一屬性），SQL 是你對倉庫管理員下指令的語言：「把金額大於 500 萬的案件挑出來」。",
+kj:"口訣：「選從哪、篩分組、排限制」——SELECT、FROM、WHERE、GROUP BY、ORDER BY 順序記。",
+points:["查詢四劍客：SELECT 選欄位、FROM 選表、WHERE 篩列、ORDER BY 排序（ASC 升、DESC 降）。","JOIN 連表：INNER JOIN 只留兩邊都有；LEFT JOIN 左表全留、右邊沒有補 NULL。","聚合函數：COUNT 計數、SUM 總和、AVG 平均、MAX/MIN 最大最小；搭配 GROUP BY 分組、HAVING 篩分組結果。","新增修改刪除：INSERT INTO、UPDATE…SET…WHERE、DELETE FROM…WHERE（沒 WHERE 會全表遭殃！）。","主鍵 Primary Key：唯一識別一列、不可 NULL；外鍵 Foreign Key：指向別表主鍵，維持關聯完整。","正規化：把資料拆表避免重複；1NF 欄位原子、2NF 消除部分相依、3NF 消除遞移相依。"],
+code:"SELECT City, COUNT(*) AS Cnt   -- 選城市並計算筆數\nFROM Cases                     -- 從案件表\nWHERE Amount >= 500            -- 先篩金額 500 萬以上\nGROUP BY City                  -- 再依城市分組\nHAVING COUNT(*) > 1            -- 分組後只留超過 1 筆\nORDER BY Cnt DESC;             -- 最後依筆數由大到小",
+traps:["WHERE 篩「列」、HAVING 篩「分組結果」，順序不能換。","NULL 不是 0 也不是空字串，判斷要用 IS NULL，不能用 = NULL。","UPDATE/DELETE 忘記 WHERE = 全表更新/刪除，考試與實務都大忌。"],
+flash:["WHERE 和 HAVING 差在哪？","WHERE 在分組前篩列；HAVING 在分組後篩結果。口訣：先篩列、後篩組。"],
+quiz:{q:"要保留左表全部資料、右表沒有的補 NULL，用哪種 JOIN？",opts:["INNER JOIN","LEFT JOIN","CROSS JOIN","SELF JOIN"],a:1,why:"LEFT JOIN 左表全留；INNER JOIN 只留兩邊都有的。"},
+mind:["查詢「選從哪篩分組排」","JOIN「內連交集、左連全留」","主鍵「身分證字號」","正規化「拆表去重複」"]},
+{id:"sa",cat:"exam",icon:"🗺️",title:"系統分析：SDLC、需求訪談、UML 圖",tags:["筆試必考"],
+meta:"比喻：蓋房子先畫藍圖再施工；系統分析就是軟體的藍圖階段——先搞清楚要蓋什麼，再寫程式。",
+kj:"口訣：「需分設實測維」——需求、分析、設計、實作、測試、維護，SDLC 六階段。",
+points:["SDLC 系統發展生命週期：需求蒐集→系統分析→系統設計→程式實作→測試→上線維護，循環進行。","需求分兩種：功能需求（系統要做什麼）、非功能需求（效能、安全、可用性）。","資料流程圖 DFD：畫資料怎麼流動；實體關係圖 ERD：畫資料表怎麼關聯。","UML 常見圖：使用案例圖（誰用系統做什麼）、類別圖（物件結構）、循序圖（訊息先後順序）。","開發模式：瀑布式（一步步來、需求固定）、敏捷 Agile/Scrum（短週期迭代、需求常變）。","測試層級：單元測試（函式）→整合測試（模組）→系統測試（整體）→驗收測試（使用者確認）。"],
+code:"// 系統分析產出範例：需求規格條列\n// FR-01 使用者可依統編查詢保證案件（功能需求）\n// FR-02 查詢結果顯示金額、城市、狀態\n// NFR-01 查詢回應時間 < 2 秒（非功能需求）\n// NFR-02 僅授權人員可查詢（安全性）",
+traps:["DFD 畫資料流、ERD 畫資料關聯、UML 使用案例畫使用者與功能，別混。","瀑布式適合需求明確；敏捷適合需求變動，考題常給情境選模式。","黑箱測試不看程式碼、白箱測試看內部邏輯。"],
+flash:["SDLC 六階段口訣？","「需分設實測維」：需求、分析、設計、實作、測試、維護。"],
+quiz:{q:"「查詢回應時間小於 2 秒」屬於哪種需求？",opts:["功能需求","非功能需求","使用案例","資料需求"],a:1,why:"效能、安全、可用性都是非功能需求；功能需求描述系統做什麼。"},
+mind:["SDLC「需分設實測維」","需求「功能 vs 非功能」","圖「DFD 流、ERD 關、UML 例」","模式「瀑布穩、敏捷快」"]},
+{id:"vscs",cat:"exam",icon:"🛠️",title:"Visual Studio for C#：IDE 操作與除錯",tags:["筆試科目"],
+meta:"比喻：Visual Studio 是程式設計師的完整工作檯——鋸子、尺、放大鏡都在同一個檯面上；VS Code 是輕便工具箱。",
+kj:"口訣：「編譯找錯、斷點抓蟲、逐行看值」——Build、Breakpoint、Step Over。",
+points:["方案 Solution 包含多個專案 Project；.sln 是方案檔、.csproj 是專案檔、.cs 是程式碼檔。","編譯 Build：把 C# 翻成機器懂的語言；語法錯誤在編譯期就爆，邏輯錯誤要執行才發現。","除錯 Debug：設中斷點 Breakpoint 讓程式停住，逐行執行（F10 Step Over、F11 Step Into）看變數值。","NuGet：套件管理員，一鍵安裝別人寫好的函式庫，像手機裝 App。","IntelliSense：打字自動提示，減少打錯字；快速鍵 F5 執行除錯、Ctrl+Shift+B 建置。"],
+code:"// 除錯三步驟\n// 1. 在懷疑的那行左邊點一下 → 紅色中斷點\n// 2. 按 F5 執行，程式停在中斷點\n// 3. 滑鼠停在變數上看值，F10 逐行往下走\nint total = price * qty; // 檢查 price、qty 是否如預期",
+traps:["編譯錯誤 vs 執行期錯誤 vs 邏輯錯誤，三種錯誤考題愛分。","F10 是 Step Over（不進函式）、F11 是 Step Into（進函式裡）。"],
+flash:["中斷點的用途？","讓程式執行到該行暫停，檢查變數值抓 bug。"],
+quiz:{q:"程式能編譯、能執行，但結果算錯，這是哪種錯誤？",opts:["語法錯誤","編譯錯誤","邏輯錯誤","連結錯誤"],a:2,why:"跑得動但答案錯 = 邏輯錯誤，要靠除錯逐行檢查。"},
+mind:["方案「檯面」專案「抽屜」","編譯「翻譯」","斷點「暫停抓蟲」","NuGet「裝 App」"]},
+{id:"portfolio",cat:"bonus",icon:"🎒",title:"加分① 作品集／專題：無經驗的敲門磚",tags:["加分技能","面試關鍵"],
+meta:"比喻：沒年資就像沒工作經驗的廚師——作品集是你的試吃盤，面試官吃一口就知道手藝。",
+kj:"口訣：「做什麼、怎麼做的、學到什麼」——每個作品三句話講完。",
+points:["放 2–4 個完整作品：一個 CRUD 系統（新增查詢修改刪除）、一個含資料庫的、一個前端互動的。","每個作品附：截圖或 Demo 連結、技術棧（C#/.NET/SQL）、你負責的部分、遇到的問題與解法。","GitHub 放程式碼，README 寫清楚怎麼執行；本頁本身就是作品集範例。","專題經驗也算：學校專題、職訓專題，把架構圖與你的貢獻講清楚。"],
+code:"# README 範例結構\n## 保證案件查詢系統（示範作品）\n- 技術：C# / ASP.NET / MS SQL Server\n- 功能：依統編查詢、金額試算、報表匯出\n- 我負責：資料庫設計、查詢頁面、SQL 撰寫\n- 學到：JOIN 與索引對查詢速度的影響",
+traps:["不要放沒寫完的半成品、不要冒充別人作品，面試一問就穿幫。","作品重質不重量：一個完整勝過五個半套。"],
+flash:["作品集每個作品講哪三句？","做什麼、怎麼做的、學到什麼。"],
+quiz:{q:"無經驗類面試，作品集最該證明什麼？",opts:["年資","能獨立完成一個完整功能","學歷","打字速度"],a:1,why:"無年資就用完整作品證明實作能力。"},
+mind:["作品「試吃盤」","三句「做什麼・怎麼做・學到什麼」","GitHub「程式碼門面」"]},
+{id:"winforms",cat:"bonus",icon:"🪟",title:"加分② Windows Forms：桌面視窗程式",tags:["加分技能"],
+meta:"比喻：WinForms 像組裝樂高——按鈕、文字框、標籤拖到視窗上排好，再寫「按下按鈕要做什麼」。",
+kj:"口訣：「拖控制項、寫事件、改屬性」——WinForms 三步驟。",
+points:["控制項 Controls：Button 按鈕、TextBox 輸入框、Label 標籤、DataGridView 表格、ComboBox 下拉選單。","事件驅動 Event-Driven：程式等使用者動作（Click、TextChanged）才反應，不是從頭跑到尾。","屬性 Properties：Text 文字、Enabled 是否可用、Visible 是否顯示，在屬性視窗或程式碼設定。","金融業內部系統很多是 WinForms 老系統，維護需求大，是實用加分項。"],
+code:"private void btnQuery_Click(object sender, EventArgs e)\n{   // 按下查詢按鈕時自動執行這個方法\n    string id = txtId.Text;        // 讀取輸入框文字\n    lblResult.Text = \"查詢：\" + id; // 把結果顯示在標籤上\n}",
+traps:["TextBox.Text 是字串，算金額前要先轉型（int.Parse / decimal.Parse）。","事件方法名稱不重要，重要的是有綁定到控制項事件。"],
+flash:["WinForms 三步驟？","拖控制項、寫事件、改屬性。"],
+quiz:{q:"WinForms 程式主要靠什麼觸發執行？",opts:["從第一行跑到最後一行","使用者事件（如按鈕 Click）","排程","資料庫"],a:1,why:"事件驅動：等使用者動作才反應。"},
+mind:["控制項「樂高積木」","事件「按了才動」","屬性「外觀設定」"]},
+{id:"aspnet",cat:"bonus",icon:"🌐",title:"加分③ ASP.NET Web Forms：網頁版表單系統",tags:["加分技能"],
+meta:"比喻：Web Forms 把桌面表單搬到瀏覽器——使用者在網頁填表，按送出，伺服器處理完再回一頁結果。",
+kj:"口訣：「請求來、伺服器算、回應去」——HTTP 請求回應循環。",
+points:["運作方式：瀏覽器發 HTTP 請求→IIS 伺服器跑 C#→產生 HTML→回傳瀏覽器顯示。","Web Forms 特色：.aspx 頁面＋Code-Behind 程式碼、伺服器控制項（asp:Button）、PostBack 回傳機制。","狀態管理：Session 存使用者狀態、ViewState 存頁面狀態、Cookie 存瀏覽器。","現代演進：ASP.NET Core MVC / Razor Pages / Blazor 是新一代，舊系統維護仍需 Web Forms。"],
+code:"protected void btnSubmit_Click(object sender, EventArgs e)\n{   // 使用者按送出 → PostBack 回伺服器執行\n    string name = txtName.Text;   // 讀取表單欄位\n    lblMsg.Text = \"收到：\" + name; // 結果隨新頁面回傳瀏覽器\n}",
+traps:["HTTP 是無狀態的，每次請求伺服器都不記得你，靠 Session/Cookie 補記憶。","GET 把參數放網址、POST 放請求主體，密碼類資料用 POST。"],
+flash:["HTTP 為什麼需要 Session？","HTTP 無狀態，Session 幫伺服器記住「你是誰」。"],
+quiz:{q:"表單送出密碼時應使用哪種方法？",opts:["GET","POST","PUT 網址列","直接顯示"],a:1,why:"POST 資料不在網址列，較安全；GET 會曝光在 URL。"},
+mind:["循環「請求・計算・回應」","PostBack「回伺服器」","Session「伺服器記憶」"]},
+{id:"blazor",cat:"bonus",icon:"🔥",title:"加分④ Blazor：用 C# 寫互動網頁",tags:["加分技能"],
+meta:"比喻：以前網頁互動要學 JavaScript 另一門語言；Blazor 讓你用熟悉的 C# 直接寫互動，像用母語聊天不用翻譯。",
+kj:"口訣：「元件積木、事件綁定、狀態更新」——Blazor 三核心。",
+points:["元件 Component：.razor 檔，一塊可重用的 UI 積木，含 HTML＋C#。","事件綁定：@onclick 直接綁 C# 方法；資料綁定 @bind 讓輸入框與變數同步。","兩種模式：Blazor Server（在伺服器跑、SignalR 連線）、Blazor WebAssembly（下載到瀏覽器跑）。","適合 .NET 團隊：前後端同一語言，程式碼可共用。"],
+code:"<button @onclick=\"Add\">＋1</button>  <!-- 按鈕綁 C# 方法 -->\n<p>目前：@count</p>                  <!-- 顯示變數值 -->\n@code {\n    int count = 0;                   // 元件狀態\n    void Add() => count++;           // 按下就加一，畫面自動更新\n}",
+traps:["Blazor Server 需要持續連線；WebAssembly 首次下載較大。","@ 符號是 Razor 語法切換 HTML 與 C# 的開關。"],
+flash:["Blazor 最大賣點？","用 C# 寫網頁互動，不必另學 JavaScript。"],
+quiz:{q:"Blazor 元件檔案的副檔名是？",opts:[".aspx",".razor",".cshtml only",".vue"],a:1,why:".razor 是 Blazor 元件檔，HTML 與 C# 同檔。"},
+mind:["元件「積木」","@onclick「綁事件」","Server vs WASM「兩種跑法」"]},
+{id:"frontend",cat:"bonus",icon:"🎨",title:"加分⑤ HTML / CSS / JavaScript：網頁三件套",tags:["加分技能"],
+meta:"比喻：HTML 是骨架（有什麼）、CSS 是衣服妝容（長怎樣）、JavaScript 是肌肉神經（會動、會反應）。",
+kj:"口訣：「骨架 HTML、衣服 CSS、肌肉 JS」——分工一次記住。",
+points:["HTML 常用標籤：h1 標題、p 段落、a 連結、img 圖片、table 表格、form 表單、div 區塊、input 輸入。","CSS 選擇器：標籤、.class 類別、#id 唯一；盒模型 margin 外距、border 邊框、padding 內距。","JavaScript：變數 let/const、函式 function、DOM 操作 document.querySelector、事件 addEventListener。","響應式 RWD：@media 媒體查詢讓手機與電腦都好看。"],
+code:"<button id=\"btn\">按我</button>        <!-- HTML：骨架 -->\n<style>#btn{background:#0e7c86;color:#fff}</style> <!-- CSS：外觀 -->\n<script>\ndocument.querySelector('#btn')       // JS：找到按鈕\n  .addEventListener('click', () => btn.textContent='你按了！'); // 綁點擊事件\n<\/script>",
+traps:["class 可重複用、id 全頁唯一。","CSS 盒模型由外而內：margin→border→padding→content。"],
+flash:["HTML/CSS/JS 分工口訣？","骨架 HTML、衣服 CSS、肌肉 JS。"],
+quiz:{q:"要讓按鈕被點擊時跳出訊息，用哪一個？",opts:["HTML","CSS","JavaScript","SQL"],a:2,why:"互動行為是 JavaScript 的工作。"},
+mind:["HTML「骨架」","CSS「衣服」盒模型","JS「肌肉」DOM 事件"]},
+{id:"cert",cat:"bonus",icon:"🏅",title:"加分⑥ 微軟認證：MCSD / MCSA / MCP / AZ-204 / DP-300 / AZ-800",tags:["加分技能"],
+meta:"比喻：認證像駕照分級——MCP 是入門、MCSA 是進階、MCSD 是開發專家；AZ 開頭是雲端 Azure、DP 是資料。",
+kj:"口訣：「M 開頭傳統、AZ 雲端、DP 資料」——看代號猜領域。",
+points:["MCP：微軟認證專家（通過任一微軟考試的基礎稱號）。","MCSA：微軟認證解決方案助理（中階）；MCSD：微軟認證解決方案開發人員（開發高階）。","AZ-204：Azure 開發人員（雲端應用開發）；AZ-800：Windows Server 混合式管理。","DP-300：Azure 資料庫管理員（資料庫管理與調校）。","誠實原則：有考到才寫，沒考到就寫「準備中」或不寫，面試查證很嚴格。"],
+code:"// 認證對照速記\n// MCP   = 入門稱號\n// MCSA  = 中階助理\n// MCSD  = 開發專家\n// AZ-204= Azure 開發 / AZ-800 = Server 管理\n// DP-300= 資料庫管理",
+traps:["不要把「上過課」寫成「持有認證」，兩者不同。","認證代號字母有意義：AZ=Azure、DP=Data Platform。"],
+flash:["AZ-204 與 DP-300 分別是什麼？","AZ-204 Azure 開發人員；DP-300 Azure 資料庫管理員。"],
+quiz:{q:"DP-300 屬於哪個領域？",opts:["雲端開發","資料庫管理","網路安全","前端設計"],a:1,why:"DP = Data Platform，DP-300 是 Azure 資料庫管理員。"},
+mind:["M「傳統分級」","AZ「雲端」","DP「資料」"]},
+{id:"aitool",cat:"bonus",icon:"🤖",title:"加分⑦ AI 工具開發經驗（如 Claude Code）",tags:["加分技能"],
+meta:"比喻：AI 工具像很強的助理——你負責出題與驗收，它負責快速產出；不會驗收的人，助理寫錯你也不知道。",
+kj:"口訣：「拆任務、給限制、驗結果」——AI 協作三步驟。",
+points:["簡章明舉 Claude Code 為例，表示基金接受 AI 輔助開發，重點在會用且會驗證。","好提示詞：角色＋任務＋限制條件＋輸出格式＋範例。","驗證習慣：AI 產出的程式碼要自己跑過、寫測試、看懂每一行才提交。","資安紅線：公司程式碼與客戶資料不可隨意貼到外部 AI 工具，依單位規範。"],
+code:"// 好提示詞範例\n// 你是資深 C# 工程師。請寫一個方法：\n// 輸入統編字串，驗證是否為 8 位數字。\n// 限制：不用外部套件，附 3 個測試案例，逐行註解。",
+traps:["AI 會一本正經寫錯（幻覺），沒驗證就上線是事故來源。","面試講 AI 經驗要講「你怎麼驗證」，不是「AI 幫我寫完」。"],
+flash:["AI 協作三步驟？","拆任務、給限制、驗結果。"],
+quiz:{q:"用 AI 產出程式碼後，最重要的下一步是？",opts:["直接上線","自己跑過並驗證看懂","刪掉註解","貼到社群"],a:1,why:"驗證是工程師的責任，AI 產出可能有錯。"},
+mind:["拆「任務切小」","限「給條件」","驗「跑過看懂」"]},
+{id:"tools",cat:"bonus",icon:"🧰",title:"加分⑧ VS / VS Code ＋ TFS / Git 版控",tags:["加分技能"],
+meta:"比喻：Git 像遊戲的存檔系統——每存一次（commit）就能回到那個時間點；分支（branch）像平行時空，試新招不怕搞壞主線。",
+kj:"口訣：「改、加、存、推」——修改、git add、git commit、git push。",
+points:["VS（Visual Studio）：完整 IDE，適合 .NET 大型專案；VS Code：輕量編輯器，擴充套件豐富，前端與跨平台常用。","Git 基本流：git clone 複製、git status 看狀態、git add 加入暫存、git commit 存檔、git push 上傳、git pull 拉最新。","分支 branch：開新分支開發功能，完成再 merge 合併回主線；衝突 conflict 要手動解決。","TFS（Team Foundation Server，現 Azure DevOps）：微軟版控與專案管理，金融業老系統常見，概念與 Git 相通。"],
+code:"git status              # 看哪些檔案改了\ngit add .               # 把修改加入暫存區\ngit commit -m \"新增查詢功能\"  # 存檔並寫說明\ngit push                # 上傳到遠端倉庫\ngit pull                # 拉同事最新進度下來",
+traps:["commit 是存到本機、push 才上傳，兩步別漏。","commit 訊息要寫清楚改了什麼，不要只寫 update。"],
+flash:["Git 四步驟口訣？","改、加、存、推：修改→add→commit→push。"],
+quiz:{q:"git commit 之後，程式碼在哪裡？",opts:["已上傳雲端","還在本機，要 push 才上傳","已刪除","在資料庫"],a:1,why:"commit 存本機歷史，push 才推到遠端。"},
+mind:["Git「存檔系統」","分支「平行時空」","TFS「微軟版控」"]},
+{id:"mssql",cat:"bonus",icon:"🏛️",title:"加分⑨ MSSQL 資料庫設計與開發",tags:["加分技能"],
+meta:"比喻：設計資料庫像規劃倉庫——先決定貨架分區（資料表）、每箱編號（主鍵）、索引像倉庫目錄，查貨不用整間翻。",
+kj:"口訣：「表欄鍵、索引快、交易全」——資料表、欄位、主外鍵、索引、交易 ACID。",
+points:["設計流程：需求→ERD 實體關係圖→拆表正規化→定主鍵外鍵→建索引。","索引 Index：加速查詢的目錄，代價是寫入變慢、佔空間；常查欄位建索引。","交易 Transaction：多個操作全成功或全失敗（ACID：原子性、一致性、隔離性、持久性），轉帳必備。","預存程序 Stored Procedure：把 SQL 包在資料庫端重複呼叫；檢視表 View：虛擬表格簡化查詢。","資料型別：int 整數、decimal 金額（別用 float 算錢）、nvarchar 中文文字、datetime 日期時間、bit 是非。"],
+code:"CREATE TABLE Cases (              -- 建立案件表\n  Id INT PRIMARY KEY,             -- 主鍵：唯一編號\n  CompanyId NVARCHAR(8) NOT NULL, -- 統編：8 碼文字、必填\n  Amount DECIMAL(18,2),           -- 金額用 decimal 精確計算\n  City NVARCHAR(10)               -- 城市\n);\nCREATE INDEX IX_Cases_City ON Cases(City); -- 城市索引加速查詢",
+traps:["金額用 decimal 不用 float/double，浮點誤差會讓帳對不起來。","索引不是越多越好，寫入會變慢。","ACID 四字訣：原子、一致、隔離、持久。"],
+flash:["交易 ACID 是哪四個？","原子性、一致性、隔離性、持久性——全成功或全失敗。"],
+quiz:{q:"儲存金額最適合的型別是？",opts:["float","decimal","nvarchar","bit"],a:1,why:"decimal 精確十進位，float 有浮點誤差不適合算錢。"},
+mind:["設計「ERD 先行」","索引「倉庫目錄」","交易「ACID 全有全無」"]}
+];
+var done={},list=document.getElementById('modList');
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function render(){
+  var q=document.getElementById('q').value.trim().toLowerCase(),cat=document.getElementById('cat').value,html='',n=0;
+  MODULES.forEach(function(m){
+    var hay=(m.title+m.tags.join(' ')+m.points.join(' ')+m.kj).toLowerCase();
+    if(cat&&m.cat!==cat)return; if(q&&hay.indexOf(q)<0)return; n++;
+    html+='<details class="mod" id="mod-'+m.id+'"><summary><span class="mod-ico">'+m.icon+'</span><span>'+m.title+'<br>'+m.tags.map(function(t){return '<span class="tag '+(m.cat==='exam'?'exam':'hot')+'">'+t+'</span>'}).join('')+'</span>'
+      +'<button class="btn '+(done[m.id]?'amber':'ghost')+' done-btn" data-done="'+m.id+'">'+(done[m.id]?'✓ 已完成':'標記完成')+'</button></summary>'
+      +'<p>'+m.meta+'</p><div class="koujue">'+m.kj+'</div><h3>重點整理</h3><ul>'+m.points.map(function(p){return '<li>'+p+'</li>'}).join('')+'</ul>'
+      +'<h3>程式碼逐行註解</h3><pre><code>'+esc(m.code)+'</code></pre>'
+      +'<h3>易錯點（是非題陷阱）</h3><ul>'+m.traps.map(function(p){return '<li>'+p+'</li>'}).join('')+'</ul>'
+      +'<h3>本章心智圖</h3><div class="mind"><b>'+m.title.split('：')[0]+'</b><ul>'+m.mind.map(function(p){return '<li><span class="kj">'+p+'</span></li>'}).join('')+'</ul></div>'
+      +'<h3>速記卡（點一下翻面）</h3><div class="flash" data-flash="1"><div class="inner"><div class="face front">'+m.flash[0]+'</div><div class="face back">'+m.flash[1]+'</div></div></div>'
+      +'<h3>小測驗</h3><div class="quiz" data-quiz="'+m.id+'"><p><b>'+m.quiz.q+'</b></p>'
+      +m.quiz.opts.map(function(o,i){return '<button data-opt="'+i+'">'+'ABCD'[i]+'. '+o+'</button>'}).join('')
+      +'<p class="why" aria-live="polite"></p></div></details>';
+  });
+  list.innerHTML=html;document.getElementById('noHit').hidden=n>0;updateBar();
+}
+function updateBar(){var d=Object.keys(done).filter(function(k){return done[k]}).length;
+  document.getElementById('doneN').textContent=d;
+  var p=Math.round(d/MODULES.length*100);document.getElementById('pct').textContent=p+'%';
+  document.getElementById('barFill').style.width=p+'%';}
+document.getElementById('q').addEventListener('input',render);
+document.getElementById('cat').addEventListener('change',render);
+list.addEventListener('click',function(e){
+  var db=e.target.closest('[data-done]');
+  if(db){e.preventDefault();var id=db.getAttribute('data-done');done[id]=!done[id];
+    db.textContent=done[id]?'✓ 已完成':'標記完成';db.className='btn '+(done[id]?'amber':'ghost')+' done-btn';updateBar();return;}
+  var fl=e.target.closest('[data-flash]');if(fl){fl.classList.toggle('flipped');return;}
+  var ob=e.target.closest('[data-opt]');
+  if(ob){var box=ob.closest('[data-quiz]'),m=MODULES.filter(function(x){return x.id===box.getAttribute('data-quiz')})[0];
+    var i=+ob.getAttribute('data-opt');
+    box.querySelectorAll('[data-opt]').forEach(function(b,j){b.className=j===m.quiz.a?'right':(j===i?'wrong':'')});
+    box.querySelector('.why').textContent=(i===m.quiz.a?'✅ 答對！':'❌ 再想想。')+m.quiz.why;}
+});
+render();
+/* demos */
+document.getElementById('wfBtn').onclick=function(){
+  var id=document.getElementById('wfId').value.trim(),amt=+document.getElementById('wfAmt').value||0;
+  document.getElementById('wfOut').textContent=/^\d{8}$/.test(id)
+    ?'統編 '+id+'：申請 '+amt+' 萬元，示範保證成數 8 成 → 保證金額 '+(amt*0.8)+' 萬元（示範試算，非真實核貸）。'
+    :'統編格式錯誤：應為 8 位數字。這就是輸入驗證（Validation）。';};
+var bz=0;function bzShow(){document.getElementById('bzN').textContent=bz}
+document.getElementById('bzUp').onclick=function(){bz++;bzShow()};
+document.getElementById('bzReset').onclick=function(){bz=0;bzShow()};
+function pg(){var o=document.getElementById('pgOut');o.textContent=document.getElementById('pgText').value;o.style.background=document.getElementById('pgColor').value}
+document.getElementById('pgText').addEventListener('input',pg);
+document.getElementById('pgColor').addEventListener('change',pg);
+var CASES=[{Id:1,Company:'甲科技',City:'台北',Amount:800},{Id:2,Company:'乙食品',City:'新北',Amount:300},{Id:3,Company:'丙機械',City:'台北',Amount:1200},{Id:4,Company:'丁紡織',City:'桃園',Amount:500},{Id:5,Company:'戊電子',City:'新北',Amount:650}];
+function tbl(rows,cols){return '<table><tr>'+cols.map(function(c){return '<th>'+c+'</th>'}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+cols.map(function(c){return '<td>'+r[c]+'</td>'}).join('')+'</tr>'}).join('')+'</table><p><small>共 '+rows.length+' 列（示範資料）</small></p>'}
+document.getElementById('sqlBtn').onclick=function(){
+  var v=document.getElementById('sqlSel').value,out=document.getElementById('sqlOut');
+  if(v==='all')out.innerHTML=tbl(CASES,['Id','Company','City','Amount']);
+  else if(v==='big')out.innerHTML=tbl(CASES.filter(function(r){return r.Amount>=500}),['Id','Company','City','Amount']);
+  else if(v==='order')out.innerHTML=tbl(CASES.slice().sort(function(a,b){return b.Amount-a.Amount}),['Id','Company','City','Amount']);
+  else{var g={};CASES.forEach(function(r){g[r.City]=(g[r.City]||0)+1});
+    out.innerHTML=tbl(Object.keys(g).map(function(c){return{City:c,Count:g[c]}}),['City','Count']);}};
+var gitSteps=['$ git status\n  modified: Program.cs（有檔案改了）','$ git add .\n  已加入暫存區（改→加）','$ git commit -m "新增查詢功能"\n  [main a1b2c3] 新增查詢功能（存檔完成）','$ git push\n  已上傳遠端倉庫（推）✓ 完成「改、加、存、推」'],gi=0;
+document.getElementById('gitBtn').onclick=function(){
+  if(gi<gitSteps.length){document.getElementById('gitOut').textContent=gitSteps.slice(0,gi+1).join('\n');gi++;}
+  else document.getElementById('gitOut').textContent+='\n（已完成，按重來再練一次）';};
+document.getElementById('gitReset').onclick=function(){gi=0;document.getElementById('gitOut').textContent='$ （還沒開始）'};
+var AI={bug:'你是資深 C# 工程師。以下程式查詢結果錯誤，\n請逐行檢查、指出 bug 位置與原因，\n給修正版並附測試案例，不要改其他邏輯。',
+sql:'你是 MS SQL Server 專家。資料表 Cases(Id, City, Amount)。\n請寫查詢：各城市金額總和，由大到小排序。\n逐行註解，並說明索引建議。',
+test:'你是測試工程師。針對統編驗證方法，\n寫出正常、邊界、錯誤三類測試案例，\n每個案例說明預期結果。'};
+document.getElementById('aiBtn').onclick=function(){document.getElementById('aiOut').textContent=AI[document.getElementById('aiSel').value]};
+</script>
+</body>
+</html>
